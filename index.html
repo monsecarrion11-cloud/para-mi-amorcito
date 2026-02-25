@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Niña 💖</title>
+
+<style>
+html, body{
+margin:0;
+padding:0;
+height:100%;
+overflow:hidden;
+font-family:'Arial';
+background: linear-gradient(180deg,#ffd6ec,#e0c3fc,#c2e9fb);
+color:#5a3d5c;
+}
+
+/* Elementos flotando */
+.star, .heart, .shooting{
+position:absolute;
+pointer-events:none;
+}
+
+.star{color:white;}
+.heart{color:#ff8fcf;}
+.shooting{color:white;}
+
+@keyframes flotar{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+@keyframes shoot{
+0%{transform:translate(0,0);opacity:1;}
+100%{transform:translate(300px,-300px);opacity:0;}
+}
+
+.card{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:rgba(255,255,255,0.9);
+padding:25px;
+border-radius:25px;
+width:85%;
+max-width:500px;
+text-align:center;
+z-index:2;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.hidden{display:none;}
+
+button{
+padding:12px 20px;
+margin:8px;
+border:none;
+border-radius:25px;
+background:#ff9ad5;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* BOTÓN MÁGICO */
+.magic{
+background:linear-gradient(45deg,#ff9ad5,#ffd6ec,#e0c3fc);
+background-size:300% 300%;
+animation:brillo 4s ease infinite;
+box-shadow:0 0 15px #ff9ad5;
+}
+
+@keyframes brillo{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.no{
+background:#ff6b9a;
+position:relative;
+}
+
+.sol{position:absolute;top:10%;right:10%;font-size:40px;}
+.luna{position:absolute;top:15%;left:10%;font-size:35px;}
+.tierra{position:absolute;bottom:10%;left:15%;font-size:40px;}
+
+.teamo{
+position:absolute;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:40px;
+color:#ff4da6;
+animation:zoom 2s ease-in-out infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:translate(-50%,-50%) scale(1);}
+to{transform:translate(-50%,-50%) scale(1.2);}
+}
+</style>
+</head>
+<body>
+
+<div class="sol">🌞</div>
+<div class="luna">🌙</div>
+<div class="tierra">🌍</div>
+
+<!-- INICIO -->
+<div class="card" id="inicio">
+<h2>Hola mi niña preciosa 💖</h2>
+<p>
+Esta es nuestra canción… 🎶  
+Escúchala antes de continuar 💫
+</p>
+
+<button class="magic" onclick="abrirCancion()">
+Escuchar nuestra canción 🎵
+</button>
+
+<br>
+
+<button onclick="segunda()">Continuar 💞</button>
+</div>
+
+<!-- RESTO IGUAL -->
+<div class="card hidden" id="dinamica">
+<h3>Primero una preguntita 🥰</h3>
+<p>¿Qué crees que me enamoró más de ti?</p>
+<button onclick="lindo()">Tu forma de mirarme</button>
+<button onclick="lindo()">Tu risa hermosa</button>
+<button onclick="lindo()">La manera en que me haces sentir</button>
+</div>
+
+<div class="card hidden" id="lindo">
+<h3>La verdad… 💗</h3>
+<p>
+Me enamoró tu forma de mirarme como si fuera importante.  
+Tu risa que suena como mi canción favorita.  
+La manera en que haces que todo se sienta más ligero.  
+Tu ternura, tu inteligencia, tu luz.  
+Y cómo haces que mi corazón se sienta en casa.
+</p>
+<button onclick="descripcion()">Siguiente 🌸</button>
+</div>
+
+<div class="card hidden" id="descripcion">
+<h3>Déjame decirte algo… 💕</h3>
+<p>
+Eres demasiado linda.  
+Me encantas tal y como eres.  
+Desde que llegaste, todo se siente más brillante ✨
+</p>
+<button onclick="carta()">Leer carta 💌</button>
+</div>
+
+<div class="card hidden" id="carta">
+<h3>Para ti, con todo mi corazón 💖</h3>
+<p style="max-height:250px; overflow:auto; text-align:left;">
+El universo se inclinó 23.5 grados para juntarnos 💫  
+Eres mi sol 🌞  
+mi luna 🌙  
+mi tierra 🌍  
+y mis estrellas ✨  
+
+Cada día te elijo.  
+Y te volvería a elegir mil veces más.
+</p>
+<button onclick="final()">Última cosa 💍</button>
+</div>
+
+<div class="card hidden" id="final">
+<h2>Entonces… 💖</h2>
+<p>¿Puedo ser tu novia oficialmente? 🥺💘</p>
+<button onclick="si()">SÍ 💗</button>
+<button class="no" onmouseover="moverNo()">No 😅</button>
+</div>
+
+<div class="card hidden" id="respuesta">
+<h2>Prometo hacerte muy feliz 🥹💞</h2>
+<p>Ahora somos tú y yo contra el mundo 💗</p>
+<div class="teamo">TE AMO 💖</div>
+</div>
+
+<script>
+function abrirCancion(){
+window.open('https://youtu.be/LAZpP0_w23k?si=iRnwsMtHDfM1fCx3','_blank');
+explosionCorazones();
+}
+
+function explosionCorazones(){
+for(let i=0;i<20;i++){
+let e=document.createElement("div");
+e.classList.add("heart");
+e.innerHTML="💖";
+e.style.left=Math.random()*100+"vw";
+e.style.top=Math.random()*100+"vh";
+e.style.fontSize=(Math.random()*30+20)+"px";
+document.body.appendChild(e);
+e.animate([{transform:"scale(0)"},{transform:"scale(1.5)",opacity:0}],{duration:1500});
+setTimeout(()=>e.remove(),1500);
+}
+}
+
+function segunda(){
+document.getElementById("inicio").classList.add("hidden");
+document.getElementById("dinamica").classList.remove("hidden");
+}
+
+function lindo(){
+document.getElementById("dinamica").classList.add("hidden");
+document.getElementById("lindo").classList.remove("hidden");
+}
+
+function descripcion(){
+document.getElementById("lindo").classList.add("hidden");
+document.getElementById("descripcion").classList.remove("hidden");
+}
+
+function carta(){
+document.getElementById("descripcion").classList.add("hidden");
+document.getElementById("carta").classList.remove("hidden");
+}
+
+function final(){
+document.getElementById("carta").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+}
+
+function si(){
+document.getElementById("final").classList.add("hidden");
+document.getElementById("respuesta").classList.remove("hidden");
+}
+
+function moverNo(){
+const btn=document.querySelector(".no");
+btn.style.position="absolute";
+btn.style.left=Math.random()*70+"%";
+btn.style.top=Math.random()*70+"%";
+}
+</script>
+
+</body>
+</html>
